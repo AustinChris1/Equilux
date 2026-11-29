@@ -1,8 +1,11 @@
 build/keys/
 build/zkir/*.bzkir
+build-l9/keys/
+build-l9/zkir/*.bzkir
 node_modules/
 compile.sh
 midnight-level-db/
 compile015.sh
 logs/
 .params/
+l9/node_modules/

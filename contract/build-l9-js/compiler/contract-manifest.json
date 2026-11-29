@@ -1,0 +1,106 @@
+{
+  "manifest-version": "1",
+  "compiler-version": "0.36.1",
+  "compiler-commit": "7fa3a117c5e7efe9d2c51da04263e5f0b3509144",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "compiler": {
+    "type": "directory",
+    "contract-info.json": {
+      "type": "file",
+      "size": 56951,
+      "hash": "9f13e2be3a6a675dd5d337b35b6a9fa691747f52728e4f12dd1d1145a41423d7"
+    }
+  },
+  "contract": {
+    "type": "directory",
+    "index.d.ts": {
+      "type": "file",
+      "size": 17514,
+      "hash": "2ba5f3e5860fa13d7fd948a03a22472f56faeb063d849ef89fdcd1d3c0da9bc9"
+    },
+    "index.js": {
+      "type": "file",
+      "size": 594247,
+      "hash": "d2e0ded33b4833e758ca15f0321c8b26e7a04b26dac8fe6f3be6c291b20854c5"
+    },
+    "index.js.map": {
+      "type": "file",
+      "size": 26559,
+      "hash": "9d58481e320543fe3331ac38d06e0bac2aa525ef4de171725093d06f0906b54b"
+    }
+  },
+  "zkir": {
+    "type": "directory",
+    "addPayrollRows.zkir": {
+      "type": "file",
+      "size": 29177,
+      "hash": "c79666d236c8359ef8216a721c0d557337e78a03afda61eed4b6d10b80d2c944"
+    },
+    "beginLevelReport.zkir": {
+      "type": "file",
+      "size": 6885,
+      "hash": "accbea78fb0b568eb315f080402d765fa58e0c762ceb53e7013680b960abb176"
+    },
+    "beginReport.zkir": {
+      "type": "file",
+      "size": 9901,
+      "hash": "fd9a5b0ac04cc0478cdb379080c715209c9f10cdfee7c10a5f0b30461ee14ecd"
+    },
+    "beginVariableReport.zkir": {
+      "type": "file",
+      "size": 10220,
+      "hash": "4a5f22e4a0bf72d012e3177f932e68d9ea8c6813d6a543d3a6571b2c0fb112e2"
+    },
+    "checkReceipt.zkir": {
+      "type": "file",
+      "size": 6462,
+      "hash": "931650200d42e67430a89fdddeefcad47930734551d3e55736d31e3b6ac268b6"
+    },
+    "confirmPayroll.zkir": {
+      "type": "file",
+      "size": 76562,
+      "hash": "80eb65e2a740752e4e08439efeee143747fa260109e1cfd13fd65416d72ea39c"
+    },
+    "declareRoster.zkir": {
+      "type": "file",
+      "size": 2863,
+      "hash": "3284810aa9525a778f3902df6c09606aecd2c4c1c0ac265b8eab0d141aa5a301"
+    },
+    "enroll.zkir": {
+      "type": "file",
+      "size": 9913,
+      "hash": "41ee755cc66e8f7c11e0b1e6c5131caf1f8b70e9430917bcb0a93c43744d7089"
+    },
+    "finishLevelReport.zkir": {
+      "type": "file",
+      "size": 35133,
+      "hash": "6065973d21d709562cb6606800f83902d0d9af4be36ade52632b6b77d6f50e15"
+    },
+    "finishReport.zkir": {
+      "type": "file",
+      "size": 46863,
+      "hash": "e1c198ba1ec41c5dcae303504408775e75dac7c3f9595131e09da8970f5b1316"
+    },
+    "finishVariableReport.zkir": {
+      "type": "file",
+      "size": 44131,
+      "hash": "180770ffac6373c25a44f33ab99a052a3420113ae537e8001d6de7706a3547f4"
+    },
+    "levelBatch.zkir": {
+      "type": "file",
+      "size": 287732,
+      "hash": "1455fafe86acb8d812f569e1f8a6fb024a3bda4f53ccd48e7fad4e30caf5a8ef"
+    },
+    "reportBatch.zkir": {
+      "type": "file",
+      "size": 342105,
+      "hash": "1e613b5c5b7e1df125435e0c1d5a2954e1d2827483336465c65ee9debb7b0e4f"
+    },
+    "variableBatch.zkir": {
+      "type": "file",
+      "size": 480458,
+      "hash": "8b1e4fbf5bf349a8049c7e26abf6f5af425f051d0e4277889dfd11de45a3dba8"
+    }
+  }
+}

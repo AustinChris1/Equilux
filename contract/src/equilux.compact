@@ -671,8 +671,8 @@ export circuit finishReport(): PayReport {
 
   assert(t.n == declaredHeadcount, "reporting set does not match the payroll provider's roster");
   assert(t.n as Field == enrolled as Field, "payroll witness must cover every enrolled employee");
-  assert(t.nW as Field != 0, "no women in reporting set");
-  assert(t.nM as Field != 0, "no men in reporting set");
+  assert(t.nW as Field != 0 as Field, "no women in reporting set");
+  assert(t.nM as Field != 0 as Field, "no men in reporting set");
 
   const favorsMen = verifyGap(t.sumW, t.nW, t.sumM, t.nM, claim.meanGapBps);
   assert(t.belowW * 2 < t.nW, "claimed median is too high");

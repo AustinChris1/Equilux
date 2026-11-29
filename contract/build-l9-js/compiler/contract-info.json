@@ -1,0 +1,2349 @@
+{
+  "compiler-version": "0.36.1",
+  "compiler-commit": "7fa3a117c5e7efe9d2c51da04263e5f0b3509144",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "circuits": [
+    {
+      "name": "publicKey",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "sk",
+          "type": {
+            "type-name": "Bytes",
+            "length": 32
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "payrollRow",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "salary",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 4294967295
+          }
+        },
+        {
+          "name": "variable",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 4294967295
+          }
+        },
+        {
+          "name": "gender",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 1
+          }
+        },
+        {
+          "name": "category",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 3
+          }
+        },
+        {
+          "name": "level",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 3
+          }
+        },
+        {
+          "name": "nonce",
+          "type": {
+            "type-name": "Bytes",
+            "length": 32
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "declareRoster",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "headcount",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 65535
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "addPayrollRows",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "rows",
+          "type": {
+            "type-name": "Vector",
+            "length": 16,
+            "type": {
+              "type-name": "Bytes",
+              "length": 32
+            }
+          }
+        },
+        {
+          "name": "count",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 255
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "confirmPayroll",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "enroll",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "checkReceipt",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "path",
+          "type": {
+            "type-name": "Struct",
+            "name": "MerkleTreePath",
+            "elements": [
+              {
+                "name": "leaf",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "path",
+                "type": {
+                  "type-name": "Vector",
+                  "length": 10,
+                  "type": {
+                    "type-name": "Struct",
+                    "name": "MerkleTreePathEntry",
+                    "elements": [
+                      {
+                        "name": "sibling",
+                        "type": {
+                          "type-name": "Struct",
+                          "name": "MerkleTreeDigest",
+                          "elements": [
+                            {
+                              "name": "field",
+                              "type": {
+                                "type-name": "Field"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "goes_left",
+                        "type": {
+                          "type-name": "Boolean"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Boolean"
+      }
+    },
+    {
+      "name": "beginReport",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "reportBatch",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "finishReport",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Struct",
+        "name": "PayReport",
+        "elements": [
+          {
+            "name": "round",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 4294967295
+            }
+          },
+          {
+            "name": "headcountWomen",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "headcountMen",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "meanGapBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "gapFavorsMen",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "meanGapAtOrAbove5pct",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "medianGapBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "medianFavorsMen",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "categories",
+            "type": {
+              "type-name": "Vector",
+              "length": 4,
+              "type": {
+                "type-name": "Struct",
+                "name": "CategoryStats",
+                "elements": [
+                  {
+                    "name": "headcountWomen",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  },
+                  {
+                    "name": "headcountMen",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  },
+                  {
+                    "name": "disclosed",
+                    "type": {
+                      "type-name": "Boolean"
+                    }
+                  },
+                  {
+                    "name": "meanWomen",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 4294967295
+                    }
+                  },
+                  {
+                    "name": "meanMen",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 4294967295
+                    }
+                  },
+                  {
+                    "name": "meanGapBps",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  },
+                  {
+                    "name": "gapFavorsMen",
+                    "type": {
+                      "type-name": "Boolean"
+                    }
+                  },
+                  {
+                    "name": "gapAtOrAbove5pct",
+                    "type": {
+                      "type-name": "Boolean"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "beginVariableReport",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "variableBatch",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "finishVariableReport",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Struct",
+        "name": "VariablePayReport",
+        "elements": [
+          {
+            "name": "round",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 4294967295
+            }
+          },
+          {
+            "name": "headcountWomen",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "headcountMen",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "recipientsWomen",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "recipientsMen",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "gapDefined",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "meanGapBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "meanFavorsMen",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "medianGapBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "medianFavorsMen",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "quartiles",
+            "type": {
+              "type-name": "Vector",
+              "length": 4,
+              "type": {
+                "type-name": "Struct",
+                "name": "QuartileBand",
+                "elements": [
+                  {
+                    "name": "women",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  },
+                  {
+                    "name": "men",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "categories",
+            "type": {
+              "type-name": "Vector",
+              "length": 4,
+              "type": {
+                "type-name": "Struct",
+                "name": "VariableCategoryStats",
+                "elements": [
+                  {
+                    "name": "recipientsWomen",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  },
+                  {
+                    "name": "recipientsMen",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  },
+                  {
+                    "name": "disclosed",
+                    "type": {
+                      "type-name": "Boolean"
+                    }
+                  },
+                  {
+                    "name": "meanGapBps",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  },
+                  {
+                    "name": "gapFavorsMen",
+                    "type": {
+                      "type-name": "Boolean"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "beginLevelReport",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "levelBatch",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "finishLevelReport",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Struct",
+        "name": "LevelReport",
+        "elements": [
+          {
+            "name": "round",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 4294967295
+            }
+          },
+          {
+            "name": "levels",
+            "type": {
+              "type-name": "Vector",
+              "length": 4,
+              "type": {
+                "type-name": "Struct",
+                "name": "LevelStats",
+                "elements": [
+                  {
+                    "name": "women",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  },
+                  {
+                    "name": "men",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  },
+                  {
+                    "name": "disclosed",
+                    "type": {
+                      "type-name": "Boolean"
+                    }
+                  },
+                  {
+                    "name": "gapBps",
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  },
+                  {
+                    "name": "gapFavorsMen",
+                    "type": {
+                      "type-name": "Boolean"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "adjustedGapBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "adjustedFavorsMen",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "adjustedCovers",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "name": "employeeSecret",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "employeeRecord",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Tuple",
+        "types": [
+          {
+            "type-name": "Uint",
+            "maxval": 4294967295
+          },
+          {
+            "type-name": "Uint",
+            "maxval": 4294967295
+          },
+          {
+            "type-name": "Uint",
+            "maxval": 1
+          },
+          {
+            "type-name": "Uint",
+            "maxval": 3
+          },
+          {
+            "type-name": "Uint",
+            "maxval": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "payrollRowNonce",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "employerSecret",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "providerSecret",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "councilSecret",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "payrollOpenings",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Vector",
+        "length": 16,
+        "type": {
+          "type-name": "Struct",
+          "name": "RowOpening",
+          "elements": [
+            {
+              "name": "salary",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 4294967295
+              }
+            },
+            {
+              "name": "variable",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 4294967295
+              }
+            },
+            {
+              "name": "gender",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 1
+              }
+            },
+            {
+              "name": "category",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 3
+              }
+            },
+            {
+              "name": "level",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 3
+              }
+            },
+            {
+              "name": "nonce",
+              "type": {
+                "type-name": "Bytes",
+                "length": 32
+              }
+            },
+            {
+              "name": "active",
+              "type": {
+                "type-name": "Boolean"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "payrollRecords",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Vector",
+        "length": 16,
+        "type": {
+          "type-name": "Struct",
+          "name": "EnrolledRecord",
+          "elements": [
+            {
+              "name": "salary",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 4294967295
+              }
+            },
+            {
+              "name": "variable",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 4294967295
+              }
+            },
+            {
+              "name": "gender",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 1
+              }
+            },
+            {
+              "name": "category",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 3
+              }
+            },
+            {
+              "name": "level",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 3
+              }
+            },
+            {
+              "name": "sk",
+              "type": {
+                "type-name": "Bytes",
+                "length": 32
+              }
+            },
+            {
+              "name": "active",
+              "type": {
+                "type-name": "Boolean"
+              }
+            },
+            {
+              "name": "band",
+              "type": {
+                "type-name": "Uint",
+                "maxval": 3
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "reportClaim",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "ReportClaim",
+        "elements": [
+          {
+            "name": "meanGapBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "medianWomen",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 4294967295
+            }
+          },
+          {
+            "name": "medianMen",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 4294967295
+            }
+          },
+          {
+            "name": "medianGapBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "catMeanWomen",
+            "type": {
+              "type-name": "Vector",
+              "length": 4,
+              "type": {
+                "type-name": "Uint",
+                "maxval": 4294967295
+              }
+            }
+          },
+          {
+            "name": "catMeanMen",
+            "type": {
+              "type-name": "Vector",
+              "length": 4,
+              "type": {
+                "type-name": "Uint",
+                "maxval": 4294967295
+              }
+            }
+          },
+          {
+            "name": "catGapBps",
+            "type": {
+              "type-name": "Vector",
+              "length": 4,
+              "type": {
+                "type-name": "Uint",
+                "maxval": 65535
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "variableClaim",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "VariableClaim",
+        "elements": [
+          {
+            "name": "meanGapBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "medianWomen",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 4294967295
+            }
+          },
+          {
+            "name": "medianMen",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 4294967295
+            }
+          },
+          {
+            "name": "medianGapBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "catGapBps",
+            "type": {
+              "type-name": "Vector",
+              "length": 4,
+              "type": {
+                "type-name": "Uint",
+                "maxval": 65535
+              }
+            }
+          },
+          {
+            "name": "cuts",
+            "type": {
+              "type-name": "Vector",
+              "length": 3,
+              "type": {
+                "type-name": "Uint",
+                "maxval": 8589934591
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "paySeal",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "PaySeal",
+        "elements": [
+          {
+            "name": "totals",
+            "type": {
+              "type-name": "Struct",
+              "name": "PayTotals",
+              "elements": [
+                {
+                  "name": "n",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "nW",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "nM",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "sumW",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 281474976710655
+                  }
+                },
+                {
+                  "name": "sumM",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 281474976710655
+                  }
+                },
+                {
+                  "name": "belowW",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "upToW",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "belowM",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "upToM",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "catW",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                },
+                {
+                  "name": "catM",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                },
+                {
+                  "name": "catSumW",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 281474976710655
+                    }
+                  }
+                },
+                {
+                  "name": "catSumM",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 281474976710655
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "claim",
+            "type": {
+              "type-name": "Struct",
+              "name": "ReportClaim",
+              "elements": [
+                {
+                  "name": "meanGapBps",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "medianWomen",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "medianMen",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "medianGapBps",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "catMeanWomen",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 4294967295
+                    }
+                  }
+                },
+                {
+                  "name": "catMeanMen",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 4294967295
+                    }
+                  }
+                },
+                {
+                  "name": "catGapBps",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "salt",
+            "type": {
+              "type-name": "Bytes",
+              "length": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "variableSeal",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "VarSeal",
+        "elements": [
+          {
+            "name": "totals",
+            "type": {
+              "type-name": "Struct",
+              "name": "VarTotals",
+              "elements": [
+                {
+                  "name": "n",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "nW",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "nM",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "rW",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "rM",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "sW",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 281474976710655
+                  }
+                },
+                {
+                  "name": "sM",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 281474976710655
+                  }
+                },
+                {
+                  "name": "belowW",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "upToW",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "belowM",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "upToM",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "catRW",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                },
+                {
+                  "name": "catRM",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                },
+                {
+                  "name": "catSW",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 281474976710655
+                    }
+                  }
+                },
+                {
+                  "name": "catSM",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 281474976710655
+                    }
+                  }
+                },
+                {
+                  "name": "bandW",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                },
+                {
+                  "name": "bandM",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                },
+                {
+                  "name": "below",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 3,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "claim",
+            "type": {
+              "type-name": "Struct",
+              "name": "VariableClaim",
+              "elements": [
+                {
+                  "name": "meanGapBps",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "medianWomen",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "medianMen",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "medianGapBps",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "catGapBps",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                },
+                {
+                  "name": "cuts",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 3,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 8589934591
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "salt",
+            "type": {
+              "type-name": "Bytes",
+              "length": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "levelClaim",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "LevelClaim",
+        "elements": [
+          {
+            "name": "gapBps",
+            "type": {
+              "type-name": "Vector",
+              "length": 4,
+              "type": {
+                "type-name": "Uint",
+                "maxval": 65535
+              }
+            }
+          },
+          {
+            "name": "adjustedGapBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "levelSeal",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "LevelSeal",
+        "elements": [
+          {
+            "name": "totals",
+            "type": {
+              "type-name": "Struct",
+              "name": "LevelTotals",
+              "elements": [
+                {
+                  "name": "n",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "levW",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                },
+                {
+                  "name": "levM",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                },
+                {
+                  "name": "levSumW",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 281474976710655
+                    }
+                  }
+                },
+                {
+                  "name": "levSumM",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 281474976710655
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "claim",
+            "type": {
+              "type-name": "Struct",
+              "name": "LevelClaim",
+              "elements": [
+                {
+                  "name": "gapBps",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Uint",
+                      "maxval": 65535
+                    }
+                  }
+                },
+                {
+                  "name": "adjustedGapBps",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "salt",
+            "type": {
+              "type-name": "Bytes",
+              "length": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "freshSalt",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    }
+  ],
+  "contracts": [
+  ],
+  "ledger": [
+    {
+      "name": "employerPk",
+      "index": [
+        0,
+        0
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "providerPk",
+      "index": [
+        0,
+        1
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "councilPk",
+      "index": [
+        0,
+        2
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "round",
+      "index": [
+        0,
+        3
+      ],
+      "exported": true,
+      "storage": "Counter"
+    },
+    {
+      "name": "declaredHeadcount",
+      "index": [
+        0,
+        4
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Uint",
+        "maxval": 65535
+      }
+    },
+    {
+      "name": "committedRows",
+      "index": [
+        0,
+        5
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Uint",
+        "maxval": 65535
+      }
+    },
+    {
+      "name": "rosterDeclared",
+      "index": [
+        0,
+        6
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Boolean"
+      }
+    },
+    {
+      "name": "openedRows",
+      "index": [
+        0,
+        7
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Uint",
+        "maxval": 65535
+      }
+    },
+    {
+      "name": "payrollConfirmed",
+      "index": [
+        0,
+        8
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Boolean"
+      }
+    },
+    {
+      "name": "enrolled",
+      "index": [
+        0,
+        9
+      ],
+      "exported": true,
+      "storage": "Counter"
+    },
+    {
+      "name": "commitments",
+      "index": [
+        0,
+        10
+      ],
+      "exported": true,
+      "storage": "MerkleTree",
+      "depth": 10,
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "nullifiers",
+      "index": [
+        0,
+        11
+      ],
+      "exported": true,
+      "storage": "Set",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "payrollRows",
+      "index": [
+        0,
+        12
+      ],
+      "exported": true,
+      "storage": "Set",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "councilOpened",
+      "index": [
+        0,
+        13
+      ],
+      "exported": true,
+      "storage": "Set",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "claimedRows",
+      "index": [
+        0,
+        14
+      ],
+      "exported": true,
+      "storage": "Set",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "bound",
+      "index": [
+        1,
+        0
+      ],
+      "exported": true,
+      "storage": "Set",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "reportSeq",
+      "index": [
+        1,
+        1
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Uint",
+        "maxval": 4294967295
+      }
+    },
+    {
+      "name": "counted",
+      "index": [
+        1,
+        2
+      ],
+      "exported": true,
+      "storage": "Set",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "payOpen",
+      "index": [
+        1,
+        3
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Boolean"
+      }
+    },
+    {
+      "name": "paySealed",
+      "index": [
+        1,
+        4
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "payProcessed",
+      "index": [
+        1,
+        5
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Uint",
+        "maxval": 65535
+      }
+    },
+    {
+      "name": "varOpen",
+      "index": [
+        1,
+        6
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Boolean"
+      }
+    },
+    {
+      "name": "varSealed",
+      "index": [
+        1,
+        7
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "varProcessed",
+      "index": [
+        1,
+        8
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Uint",
+        "maxval": 65535
+      }
+    },
+    {
+      "name": "latestReport",
+      "index": [
+        1,
+        9
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Struct",
+        "name": "Maybe",
+        "elements": [
+          {
+            "name": "is_some",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "type-name": "Struct",
+              "name": "PayReport",
+              "elements": [
+                {
+                  "name": "round",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "headcountWomen",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "headcountMen",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "meanGapBps",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "gapFavorsMen",
+                  "type": {
+                    "type-name": "Boolean"
+                  }
+                },
+                {
+                  "name": "meanGapAtOrAbove5pct",
+                  "type": {
+                    "type-name": "Boolean"
+                  }
+                },
+                {
+                  "name": "medianGapBps",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "medianFavorsMen",
+                  "type": {
+                    "type-name": "Boolean"
+                  }
+                },
+                {
+                  "name": "categories",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Struct",
+                      "name": "CategoryStats",
+                      "elements": [
+                        {
+                          "name": "headcountWomen",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        },
+                        {
+                          "name": "headcountMen",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        },
+                        {
+                          "name": "disclosed",
+                          "type": {
+                            "type-name": "Boolean"
+                          }
+                        },
+                        {
+                          "name": "meanWomen",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 4294967295
+                          }
+                        },
+                        {
+                          "name": "meanMen",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 4294967295
+                          }
+                        },
+                        {
+                          "name": "meanGapBps",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        },
+                        {
+                          "name": "gapFavorsMen",
+                          "type": {
+                            "type-name": "Boolean"
+                          }
+                        },
+                        {
+                          "name": "gapAtOrAbove5pct",
+                          "type": {
+                            "type-name": "Boolean"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "latestVariableReport",
+      "index": [
+        1,
+        10
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Struct",
+        "name": "Maybe",
+        "elements": [
+          {
+            "name": "is_some",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "type-name": "Struct",
+              "name": "VariablePayReport",
+              "elements": [
+                {
+                  "name": "round",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "headcountWomen",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "headcountMen",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "recipientsWomen",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "recipientsMen",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "gapDefined",
+                  "type": {
+                    "type-name": "Boolean"
+                  }
+                },
+                {
+                  "name": "meanGapBps",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "meanFavorsMen",
+                  "type": {
+                    "type-name": "Boolean"
+                  }
+                },
+                {
+                  "name": "medianGapBps",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "medianFavorsMen",
+                  "type": {
+                    "type-name": "Boolean"
+                  }
+                },
+                {
+                  "name": "quartiles",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Struct",
+                      "name": "QuartileBand",
+                      "elements": [
+                        {
+                          "name": "women",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        },
+                        {
+                          "name": "men",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "categories",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Struct",
+                      "name": "VariableCategoryStats",
+                      "elements": [
+                        {
+                          "name": "recipientsWomen",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        },
+                        {
+                          "name": "recipientsMen",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        },
+                        {
+                          "name": "disclosed",
+                          "type": {
+                            "type-name": "Boolean"
+                          }
+                        },
+                        {
+                          "name": "meanGapBps",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        },
+                        {
+                          "name": "gapFavorsMen",
+                          "type": {
+                            "type-name": "Boolean"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "levelOpen",
+      "index": [
+        1,
+        11
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Boolean"
+      }
+    },
+    {
+      "name": "levelSealed",
+      "index": [
+        1,
+        12
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "levelProcessed",
+      "index": [
+        1,
+        13
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Uint",
+        "maxval": 65535
+      }
+    },
+    {
+      "name": "latestLevelReport",
+      "index": [
+        1,
+        14
+      ],
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Struct",
+        "name": "Maybe",
+        "elements": [
+          {
+            "name": "is_some",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "type-name": "Struct",
+              "name": "LevelReport",
+              "elements": [
+                {
+                  "name": "round",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "levels",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 4,
+                    "type": {
+                      "type-name": "Struct",
+                      "name": "LevelStats",
+                      "elements": [
+                        {
+                          "name": "women",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        },
+                        {
+                          "name": "men",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        },
+                        {
+                          "name": "disclosed",
+                          "type": {
+                            "type-name": "Boolean"
+                          }
+                        },
+                        {
+                          "name": "gapBps",
+                          "type": {
+                            "type-name": "Uint",
+                            "maxval": 65535
+                          }
+                        },
+                        {
+                          "name": "gapFavorsMen",
+                          "type": {
+                            "type-name": "Boolean"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "adjustedGapBps",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                },
+                {
+                  "name": "adjustedFavorsMen",
+                  "type": {
+                    "type-name": "Boolean"
+                  }
+                },
+                {
+                  "name": "adjustedCovers",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 65535
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

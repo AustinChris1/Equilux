@@ -1,0 +1,14 @@
+{
+  "name": "equilux-ledger9",
+  "private": true,
+  "type": "module",
+  "description": "Equilux on Midnight Ledger 9: Compact 0.36.1 (runtime 0.21) build in ../build-l9, Midnight.js 5. The Ledger 8 code in ../ stays as submitted.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "^0.21.0",
+    "tsx": "^4.23.12",
+    "vitest": "^4.0.18"
+  }
+}
