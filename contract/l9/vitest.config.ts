@@ -12,5 +12,5 @@ export default defineConfig({
       { find: /^@midnight-ntwrk\/compact-runtime$/, replacement: path.resolve(here, "runtime-compat.ts") },
     ],
   },
-  test: { include: ["test/**/*.test.ts"], testTimeout: 600_000, hookTimeout: 600_000 },
+  test: { include: ["l9/test/**/*.test.ts"], testTimeout: 600_000, hookTimeout: 600_000 },
 });
